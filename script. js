@@ -1,28 +1,42 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>My To-Do List</title>
-    <link rel="stylesheet" href="style.css">
-</head>
+const taskInput = document.getElementById("taskInput");
+const addBtn = document.getElementById("addBtn");
+const taskList = document.getElementById("taskList");
 
-<body>
+addBtn.addEventListener("click", function() {
 
-    <div class="container">
+    const taskText = taskInput.value.trim();
 
-        <h1>My To-Do List</h1>
+    if (taskText === "") {
+        alert("Please enter a task!");
+        return;
+    }
 
-        <input
-            type="text"
-            id="taskInput"
-            placeholder="Enter your task"
-        >
+    const li = document.createElement("li");
 
-        <button id="addBtn">Add Task</button>
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
 
-        <ul id="taskList"></ul>
+    const span = document.createElement("span");
+    span.textContent = taskText;
 
-    </div>
+    const deleteBtn = document.createElement("button");
+    deleteBtn.textContent = "Delete";
 
-    <script src="script.js"></script>
-</body>
-</html>
+    checkbox.addEventListener("change", function() {
+        span.style.textDecoration =
+            checkbox.checked ? "line-through" : "none";
+    });
+
+    deleteBtn.addEventListener("click", function() {
+        li.remove();
+    });
+
+    li.appendChild(checkbox);
+    li.appendChild(span);
+    li.appendChild(deleteBtn);
+
+    taskList.appendChild(li);
+
+    taskInput.value = "";
+
+});
