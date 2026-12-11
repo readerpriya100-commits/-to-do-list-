@@ -1,28 +1,63 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>My To-Do List</title>
-    <link rel="stylesheet" href="style.css">
-</head>
 
-<body>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5eaff;
+    display: flex;
+    justify-content: center;
+    padding-top: 60px;
+}
 
-    <div class="container">
+.container {
+    background: white;
+    padding: 25px;
+    width: 300px;
+    border-radius: 15px;
+    text-align: center;
+}
 
-        <h1>My To-Do List</h1>
+input[type="text"] 
+{
+    padding: 10px;
+    width: 90%;
+    margin-bottom: 10px;
+}
 
-        <input
-            type="text"
-            id="taskInput"
-            placeholder="Enter your task"
-        >
+input[type="checkbox"] 
+{
+    width: auto;
+    margin: 0;
+}
+    
 
-        <button id="addBtn">Add Task</button>
+button {
+    padding: 10px;
+    background-color: purple;
+    color: white;
+    border: none;
+    cursor: none ;
+   border-radius:40px;
+}
 
-        <ul id="taskList"></ul>
+li {
+    padding: 10px;
+    text-align: left;
+}
+ul {
+    padding: 0;
+}
 
-    </div>
+li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    list-style: none;
+    margin: 10px 0;
+}
 
-    <script src="script.js"></script>
-</body>
-</html>
+li span {
+    flex: 1;
+}
+
+li button {
+    padding: 6px 10px;
+}
